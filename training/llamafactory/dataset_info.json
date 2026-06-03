@@ -1,0 +1,24 @@
+{
+  "hongloumeng_sft_train": {
+    "file_name": "hongloumeng_sft_train.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output",
+      "system": "system",
+      "history": "history"
+    }
+  },
+  "hongloumeng_sft_val": {
+    "file_name": "hongloumeng_sft_val.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output",
+      "system": "system",
+      "history": "history"
+    }
+  }
+}

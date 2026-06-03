@@ -1,0 +1,13 @@
+.venv/
+.venv-lf/
+__pycache__/
+*.pyc
+.pytest_cache/
+.local/
+data/
+/*.txt
+!/红楼梦.txt
+dist/
+*.egg-info/
+third_party/
+saves/

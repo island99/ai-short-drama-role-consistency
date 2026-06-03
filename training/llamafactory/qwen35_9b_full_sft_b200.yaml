@@ -1,0 +1,52 @@
+### model
+model_name_or_path: ${MODEL_NAME_OR_PATH}
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full
+deepspeed: training/llamafactory/deepspeed_zero3_b200.json
+
+### dataset
+dataset_dir: data/llamafactory/hongloumeng_sft
+dataset: hongloumeng_sft_train
+eval_dataset: hongloumeng_sft_val
+template: qwen
+cutoff_len: 4096
+max_samples: null
+overwrite_cache: true
+preprocessing_num_workers: 16
+val_size: 0.0
+
+### output
+output_dir: ${OUTPUT_DIR}
+logging_steps: ${LOGGING_STEPS}
+save_steps: ${SAVE_STEPS}
+save_strategy: steps
+save_total_limit: ${SAVE_TOTAL_LIMIT}
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: ${REPORT_TO}
+run_name: ${RUN_NAME}
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-5
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+max_grad_norm: 1.0
+bf16: true
+flash_attn: ${TRAIN_FLASH_ATTN}
+gradient_checkpointing: true
+ddp_timeout: 180000000
+
+### eval
+do_eval: true
+eval_strategy: steps
+eval_steps: ${EVAL_STEPS}
+per_device_eval_batch_size: 1
+predict_with_generate: false
