@@ -1,5 +1,7 @@
 # AI短剧角色一致性
 
+[English README](README_EN.md)
+
 `role_creator` 是面向短剧与小说改编的角色一致性训练工程，用于构造角色行为数据、进行 SFT/DPO 微调，并评估同一情境下不同角色的反应区分度。
 
 English: A role-consistency training toolkit for short dramas and novel adaptations, supporting character behavior data construction, SFT/DPO fine-tuning, and evaluation of role-specific reactions under shared scenarios.
